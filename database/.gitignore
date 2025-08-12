@@ -1,0 +1,29 @@
+*.sqlite*
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.*.local
+.phpunit.result.cache
+Homestead.yaml
+Homestead.json
+/.vagrant
+.idea
+/.phpunit.cache
+/.DS_Store
+
+# Laravel specific
+/storage/logs
+/storage/framework/cache
+/storage/framework/sessions
+/storage/framework/views
+
+# IDE / editor
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+Thumbs.db
