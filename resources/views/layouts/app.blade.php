@@ -71,6 +71,9 @@
                             </li>
                         @endguest
                     </ul>
+                    @auth
+                                 <div id="notification-app"></div>
+                    @endauth
                 </div>
             </div>
         </nav>

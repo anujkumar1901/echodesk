@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ComposeNotificationController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
@@ -20,10 +21,12 @@ use Illuminate\Support\Facades\Auth;
 // public routes
 Route::get('/users', [PublicUserController::class, 'index'])->name('users.list');
 Route::get('/impersonate/{user}', [ImpersonationController::class, 'start'])->name('impersonate.start');
-
+Route::get('/admin/notifications/new', [ComposeNotificationController::class, 'create']); 
+Route::post('/admin/notifications', [ComposeNotificationController::class, 'store']);     
+Route::get('/users/search', [ComposeNotificationController::class, 'search']);
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('welcome'); 
 });
 
 Auth::routes();
@@ -35,6 +38,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/notifications', [NotificationController::class, 'index']);
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markRead']);
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead']);
 
     Route::get('/settings', [UserSettingsController::class, 'edit'])->name('settings.edit');
     Route::post('/settings', [UserSettingsController::class, 'update'])->name('settings.update');
