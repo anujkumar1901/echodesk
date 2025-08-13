@@ -16,3 +16,7 @@ if(el) createApp(NotificationBell).mount(el);
 import ComposeNotificationForm from './components/notifications/ComposeNotificationForm.vue'
 const composeEl = document.getElementById('compose-app')
 if (composeEl) createApp(ComposeNotificationForm).mount(composeEl)
+
+import AdminNotifications from './components/notifications/AdminNotifications.vue'
+const adminEl = document.getElementById('admin-notifications-app')
+if (adminEl) createApp(AdminNotifications).mount(adminEl)

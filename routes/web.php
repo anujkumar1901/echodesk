@@ -21,8 +21,15 @@ use Illuminate\Support\Facades\Auth;
 // public routes
 Route::get('/users', [PublicUserController::class, 'index'])->name('users.list');
 Route::get('/impersonate/{user}', [ImpersonationController::class, 'start'])->name('impersonate.start');
+
 Route::get('/admin/notifications/new', [ComposeNotificationController::class, 'create']); 
-Route::post('/admin/notifications', [ComposeNotificationController::class, 'store']);     
+Route::post('/admin/notifications', [ComposeNotificationController::class, 'store']);
+
+Route::get('/admin/notifications', [ComposeNotificationController::class, 'page'])
+    ->name('admin.notifications.page');   
+Route::get('/admin/notifications/list', [ComposeNotificationController::class, 'list'])
+    ->name('admin.notifications.list');     
+
 Route::get('/users/search', [ComposeNotificationController::class, 'search']);
 
 Route::get('/', function () {
