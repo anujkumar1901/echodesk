@@ -50,6 +50,7 @@ This project is a **Laravel 10** application with a **Vue 3** frontend, designed
 - Node.js 18+ & npm
 - MySQL 8+ (or MariaDB 10.6+)
 
+
 ### Steps
 ```bash
 # Clone repo
@@ -78,3 +79,8 @@ npm run build # for production
 
 # Serve Laravel
 php artisan serve
+
+```
+## admin credentials
+- Please make sure to add values for Super Admin in your .env file
+ADMIN_EMAIL and ADMIN_PASSWORD after that run db seed again.
