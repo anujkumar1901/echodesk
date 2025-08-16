@@ -1,66 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel 10 + Vue 3 Notifications & Impersonation System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This project is a **Laravel 10** application with a **Vue 3** frontend, designed to:
+- Manage users and their notification settings
+- Allow an admin to post notifications (marketing, invoices, system)
+- List notifications with filters (user, type, status, text search, hide expired)
+- Impersonate users to view their dashboard and notifications
+- Mark notifications as read
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Admin
+- **User Listing**: View all users with unread notification counts.
+- **Impersonation**: Click a user to log in as them without ending impersonation after browsing.
+- **Notification Management**:
+  - Post new notifications (type, text, expiration date, destination: user or all)
+  - List all notifications with filters (user, type, status, search)
+  - View details of each notification
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### User
+- **Dashboard**: Displays unread notification counter with a bell icon.
+- **Notification List**: Click bell icon to view unread/read notifications.
+- **Mark as Read**: Clicking a notification marks it as read.
+- **Settings Form**:
+  - Toggle on-screen notifications
+  - Change email
+  - Change phone number (validated with MessageBird or similar free API)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tech Stack
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Backend**: Laravel 10 (PHP 8.1+)
+- **Frontend**: Vue 3 + Vite + Bootstrap 5
+- **Database**: MySQL / MariaDB
+- **Notifications**: Laravel database notifications
+- **Authentication**: Laravel Auth + custom impersonation
+- **Validation**: Laravel Form Request validation (server-side), Bootstrap forms (client-side)
+- **Phone Validation**: MessageBird API (or alternative free API)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Prerequisites
+- PHP 8.1+
+- Composer
+- Node.js 18+ & npm
+- MySQL 8+ (or MariaDB 10.6+)
 
-### Premium Partners
+### Steps
+```bash
+# Clone repo
+git clone https://github.com/yourname/laravel-vue-notifications.git
+cd laravel-vue-notifications
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+# Install PHP dependencies
+composer install
 
-## Contributing
+# Install JS dependencies
+npm install
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Copy and configure .env
+cp .env.example .env
+php artisan key:generate
 
-## Code of Conduct
+# Run migrations (include changes for notifications & users table)
+php artisan migrate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Seed database (optional demo data)
+php artisan db:seed
 
-## Security Vulnerabilities
+# Build frontend
+npm run dev   # for development
+npm run build # for production
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Serve Laravel
+php artisan serve

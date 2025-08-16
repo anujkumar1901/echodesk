@@ -2,16 +2,19 @@
 
 namespace App\Http\Controllers;
 
-
+use App\Domain\Notifications\DTOs\ComposeNotificationData;
+use App\Domain\Notifications\Services\NotificationPublisher;
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Notifications\TypedNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class ComposeNotificationController extends Controller
 {
+    public function __construct(private NotificationPublisher $publisher) {}
+
     public function page()
     {
         return view('notifications.index'); 
@@ -20,10 +23,10 @@ class ComposeNotificationController extends Controller
     public function list(Request $request)
     {
         if ($request->has('hide_expired')) {
-        $request->merge([
-            'hide_expired' => $request->boolean('hide_expired'),
-        ]);
-    }
+            $request->merge([
+                'hide_expired' => $request->boolean('hide_expired'),
+            ]);
+        }
         $request->validate([
             'user_id' => 'nullable|integer|exists:users,id',
             'type'    => 'nullable|in:marketing,invoices,system',
@@ -109,23 +112,28 @@ class ComposeNotificationController extends Controller
             'user_id'     => 'nullable|exists:users,id',
         ]);
 
-        $expiresIso = $data['expires_at']
-            ? Carbon::parse($data['expires_at'])->toImmutable()->toIso8601String()
+        $expiresIso = $request->filled('expires_at')
+            ? Carbon::parse($request->input('expires_at'))->toImmutable()->toIso8601String()
             : null;
 
-        if ($data['destination'] === 'user') {
-            $user = User::findOrFail($data['user_id']);
-            $user->notify(new TypedNotification($data['type'], $data['text'], $expiresIso));
-        } else {
-            // all users – do it in chunks (safe for production tables)
-            User::query()->select('id')->chunkById(1000, function ($users) use ($data, $expiresIso) {
-                foreach ($users as $u) {
-                    $u->notify(new TypedNotification($data['type'], $data['text'], $expiresIso));
-                }
-            });
-        }
+        $dto = new ComposeNotificationData(
+            type: $request->string('type'),
+            text: $request->string('text'),
+            expiresIso: $expiresIso,
+            destination: $request->string('destination'),
+            userId: $request->integer('user_id') ?: null,
+            batchId: (string) Str::uuid(),
+        );
 
-        return response()->json(['message' => 'Notification(s) queued to users']);
+        $result = $this->publisher->send($dto);
+
+        return response()->json([
+            'message' => $result['sent']
+                ? 'Notification(s) queued'
+                : 'No notifications sent (disabled or no recipients)',
+            ...$result,
+            'batch_id' => $dto->batchId,
+        ]);
     }
 
     // email/name search for the user picker

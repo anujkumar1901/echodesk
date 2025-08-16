@@ -9,7 +9,7 @@ class ImpersonationController extends Controller
 {
      public function start(User $user)
     {
-        Auth::login($user);
+        Auth::guard('web')->login($user);
         return redirect()->route('dashboard');
     }
 }

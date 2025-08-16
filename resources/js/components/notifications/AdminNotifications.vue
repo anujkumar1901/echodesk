@@ -128,7 +128,7 @@ const selectedUser = ref(null)
 
 async function searchUsers() {
   if (!userQuery.value.trim()) { userResults.value = []; return }
-  const { data } = await axios.get('/users/search', { params: { q: userQuery.value } })
+  const { data } = await axios.get('/admin/users/search', { params: { q: userQuery.value } })
   userResults.value = data
 }
 function pickUser(u) {
