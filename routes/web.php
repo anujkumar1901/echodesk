@@ -41,7 +41,7 @@ Route::prefix('admin')->middleware(['auth:admin', 'can:admin'])->group(function 
 
 
 Auth::routes();
-
+Route::redirect('/', '/admin');    
 Route::middleware('auth:web')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
