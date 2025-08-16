@@ -83,4 +83,4 @@ php artisan serve
 ```
 ## admin credentials
 - Please make sure to add values for Super Admin in your .env file
-ADMIN_EMAIL and ADMIN_PASSWORD after that run db seed again.
+keys are [ADMIN_EMAIL and ADMIN_PASSWORD] after that run db seed again.
